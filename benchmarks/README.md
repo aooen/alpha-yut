@@ -1,6 +1,6 @@
 # alpha-yut evaluation data
 
-[Benchmark report](../docs/benchmark-report.md) · [Training procedure](../docs/training-guide.md) · [English overview](../README.md) · [한국어](../ko.md)
+[Benchmark report](../docs/benchmark-report.md) · [Training procedure](../docs/training-guide.md) · [English overview](../README.md) · [한국어](../README.ko.md)
 
 | File | Contents |
 |---|---|

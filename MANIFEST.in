@@ -1,9 +1,11 @@
-include Makefile ko.md .clang-format
+include Makefile README.ko.md .clang-format
 include native/*.hpp native/*.cpp
 recursive-include scripts *.py
-recursive-include tests *.py
+recursive-include tests *.py *.mjs
+include .github/workflows/pages.yml
+recursive-include web *.css *.js *.html
 recursive-include artifacts *.pt *.bin
-recursive-include docs *.md *.svg *.patch
+recursive-include docs *.md *.svg *.patch *.html
 recursive-include benchmarks *.json *.jsonl *.npy *.csv *.md
 prune .venv
 prune .uv-cache

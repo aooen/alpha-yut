@@ -2,11 +2,35 @@
 
 # alpha-yut
 
+[Play against Alpha Yut](https://aooen.github.io/alpha-yut/?lang=en) · [Offline HTML](./docs/index.html) · [한국어로 플레이](https://aooen.github.io/alpha-yut/?lang=ko)
+
 A reinforcement learning coach for **Yutnori (a traditional Korean board game)**. Give it the board and the throws you have left. It ranks every legal first move by your estimated chance of winning, including the consequences of captures, extra throws and your opponent’s reply.
 
 The value network learned from **3,153,920 self-play games**. With the default search it won **13,577 of 20,000 games (67.885%)** against the risk-aware bot. The standalone C++17 coach runs offline with a 160,420-byte model.
 
 [Benchmark report](./docs/benchmark-report.md) · [Training and architecture](./docs/training-guide.md) · [Win rates](./docs/charts/win-rates.svg) · [Learning curve](./docs/charts/learning.svg)
+
+## Play in the browser
+
+Open the [web game](https://aooen.github.io/alpha-yut/?lang=en) or download [docs/index.html](./docs/index.html) and open it locally. The standalone file includes the artwork, rules and trained model. The game runs entirely in your browser. When local storage is available, reloading resumes the match.
+
+Select **Throw sticks** and tap a highlighted destination. If you have several results, choose which to spend first. **Get a hint** compares all legal moves and marks the best one with a star. **New game** lets you choose who starts. The game and hints use the same weights as the coach, with depth 2 and one extra throw per search path for faster responses. This limit only affects search.
+
+<details>
+<summary>Rebuild the demo and deploy to GitHub Pages</summary>
+
+Run these commands from the project root with Python 3, Node.js 22.19+ and the C++ build tools. After editing [web/](./web/) or replacing [the weights](./artifacts/alpha-yut.bin), include the regenerated HTML with the source changes.
+
+```sh
+make coach
+node tests/web-engine.mjs
+python3 scripts/build_demo.py
+python3 scripts/build_demo.py --check
+```
+
+In **Settings → Pages → Build and deployment → Source**, choose **GitHub Actions** once. The [Pages workflow](./.github/workflows/pages.yml) checks the game on pull requests to `main`. A push to `main` also deploys the generated `_site/index.html`. To deploy an existing commit after enabling Pages, open **Actions → Alpha-Yut Pages → Run workflow** and select `main`.
+
+</details>
 
 ## Get a move recommendation
 

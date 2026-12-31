@@ -109,7 +109,7 @@ def render(check=False):
     rows = dict(tables())
     for file, keys in (
         ("README.md", ["main"]),
-        ("ko.md", ["korean"]),
+        ("README.ko.md", ["korean"]),
         (
             "docs/benchmark-report.md",
             ["main", "baselines", "depth", "deltas", "calibration", "positions"],

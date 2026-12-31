@@ -1,5 +1,6 @@
 """Keep both quick starts, the release report and the underlying data in sync."""
 
+import base64
 import json
 import re
 import shlex
@@ -9,10 +10,20 @@ from pathlib import Path
 
 import pytest
 
-from scripts import render_charts, report_tables
+from scripts import build_demo, render_charts, report_tables
 from yut.game import WEIGHTS
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def test_offline_demo_contains_latest_model():
+    html = (ROOT / "docs/index.html").read_text(encoding="utf-8")
+    assert html == build_demo.build()
+    encoded = re.search(r"const modelData = '([^']+)';", html)
+    assert encoded
+    weights = (ROOT / "artifacts/alpha-yut.bin").read_bytes()
+    assert base64.b64decode(encoded.group(1), validate=True) == weights
+    assert not re.search(r"<(?:script|img|iframe)\b[^>]*\bsrc=", html, re.I)
 
 
 def test_release_tables_and_figures():
@@ -23,8 +34,8 @@ def test_release_tables_and_figures():
 
 
 def test_relative_links_and_anchors():
-    docs = [ROOT / n for n in ("README.md", "ko.md", "benchmarks/README.md")]
-    for page in docs + list((ROOT / "docs").glob("*.md")):
+    docs = [ROOT / n for n in ("README.md", "README.ko.md", "benchmarks/README.md")]
+    for page in docs + list((ROOT / "docs").rglob("*.md")):
         contents = page.read_text(encoding="utf-8")
         for link in re.findall(r"\[[^\]\n]*\]\(([^)\n]+)\)", contents):
             if "://" in link:
@@ -38,7 +49,7 @@ def test_relative_links_and_anchors():
                 assert anchor in ids, (page, link)
 
 
-@pytest.mark.parametrize("name", ["README.md", "ko.md"])
+@pytest.mark.parametrize("name", ["README.md", "README.ko.md"])
 def test_quick_start(name):
     page = (ROOT / name).read_text(encoding="utf-8")
     for weight in WEIGHTS.values():

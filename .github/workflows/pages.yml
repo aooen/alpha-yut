@@ -1,0 +1,63 @@
+name: Alpha-Yut Pages
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Check the browser engine against the C++ coach
+        run: |
+          make coach
+          node tests/web-engine.mjs
+      - name: Verify the offline demo and build the Pages site
+        run: |
+          python3 scripts/build_demo.py --check
+          python3 scripts/build_demo.py --output _site/index.html
+      - name: Check that the offline page renders in Chrome
+        run: |
+          google-chrome --headless --disable-gpu --user-data-dir="$RUNNER_TEMP/demo-profile" \
+            --dump-dom "file://$GITHUB_WORKSPACE/_site/index.html" > "$RUNNER_TEMP/demo.html"
+          grep -q 'id="node-29"' "$RUNNER_TEMP/demo.html"
+          grep -q 'id="throw">' "$RUNNER_TEMP/demo.html"
+      - name: Upload the demo
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/configure-pages@v6
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

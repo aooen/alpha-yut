@@ -2,11 +2,35 @@
 
 # alpha-yut · 알파윷
 
+[알파윷과 대국하기](https://aooen.github.io/alpha-yut/) · [오프라인 HTML](./docs/index.html) · [Play in English](https://aooen.github.io/alpha-yut/?lang=en)
+
 현재 윷판과 남은 이동권을 입력하면 **합법적인 첫 수마다 예상 승률을 계산하고 가장 좋은 수를 추천**하는 윷놀이 코치입니다. 업기와 잡기, 추가 던지기, 상대의 다음 턴까지 고려합니다.
 
 **자가 대국 3,153,920판**으로 학습한 모델이 기본 탐색 설정에서 위험 회피 봇을 상대로 20,000판 중 **13,577승(67.885%)**을 거뒀습니다. C++ 코치는 160,420바이트의 가중치 파일을 사용하며 오프라인에서 실행할 수 있습니다.
 
 [벤치마크 보고서](./docs/ko/benchmark-report.md) · [학습 및 아키텍처](./docs/ko/training-guide.md) · [상대별 승률 차트](./docs/charts/win-rates.svg) · [학습 곡선](./docs/charts/learning.svg)
+
+## 브라우저에서 대국하기
+
+[웹 게임](https://aooen.github.io/alpha-yut/)을 열거나 [docs/index.html](./docs/index.html)을 내려받아 브라우저에서 여세요. 윷판 그림과 규칙, 학습 가중치가 HTML 파일 하나에 들어 있어 인터넷 없이도 대국할 수 있습니다. 브라우저에서 저장을 허용하면 새로고침 후에도 이어서 플레이할 수 있습니다.
+
+**윷 던지기**를 누르고 윷판에서 빛나는 도착 칸을 선택하세요. 이동권이 여러 개라면 먼저 사용할 결과를 고를 수 있습니다. **AI 힌트 보기**는 모든 합법 수를 비교해 최선 수에 별을 표시합니다. **새 게임**에서는 선공을 정할 수 있습니다. 웹 AI와 힌트는 코치와 같은 가중치를 쓰며 빠른 응답을 위해 깊이 2, 경로당 추가 던지기 1회로 탐색합니다. 실제 대국의 추가 던지기 횟수에는 제한이 없습니다.
+
+<details>
+<summary>데모 빌드와 GitHub Pages 배포</summary>
+
+Python 3, Node.js 22.19 이상과 C++ 빌드 도구를 준비하고 프로젝트 최상위 폴더에서 실행하세요. [웹 소스](./web/)나 [가중치](./artifacts/alpha-yut.bin)를 바꾸면 다시 생성한 HTML도 함께 반영하세요.
+
+```sh
+make coach
+node tests/web-engine.mjs
+python3 scripts/build_demo.py
+python3 scripts/build_demo.py --check
+```
+
+저장소의 **Settings → Pages → Build and deployment → Source**에서 **GitHub Actions**를 한 번 선택하세요. [Pages 워크플로](./.github/workflows/pages.yml)는 `main` 대상 PR에서 게임을 검증합니다. `main`에 푸시하면 검증 후 생성된 `_site/index.html`만 배포합니다. 코드를 먼저 올렸다면 Pages를 설정한 뒤 **Actions → Alpha-Yut Pages → Run workflow**에서 `main`을 선택해 배포할 수 있습니다.
+
+</details>
 
 ## C++ 코치 빠른 시작
 
