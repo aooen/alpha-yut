@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 358" width="920" height="358" role="img" aria-labelledby="title desc">
+<title id="title">Win rate against three opponents</title>
+<desc id="desc">20,000 games per opponent   /   10,000 per seat   /   95% paired intervals</desc>
+<rect width="920" height="358" fill="#ffffff" rx="14"/>
+<g font-family="Helvetica,Arial,sans-serif">
+<text x="32.00" y="42.00" font-size="26" fill="#122f38" text-anchor="start" font-weight="700">Win rate against three opponents</text>
+<text x="32.00" y="70.00" font-size="16" fill="#49616c" text-anchor="start" font-weight="400">20,000 games per opponent   /   10,000 per seat   /   95% paired intervals</text>
+<line x1="220.00" x2="220.00" y1="111.00" y2="292.00" stroke="#d9e3e4" stroke-width="1"/>
+<text x="220.00" y="320.00" font-size="14" fill="#49616c" text-anchor="middle" font-weight="400">50%</text>
+<line x1="306.00" x2="306.00" y1="111.00" y2="292.00" stroke="#d9e3e4" stroke-width="1"/>
+<text x="306.00" y="320.00" font-size="14" fill="#49616c" text-anchor="middle" font-weight="400">60%</text>
+<line x1="392.00" x2="392.00" y1="111.00" y2="292.00" stroke="#d9e3e4" stroke-width="1"/>
+<text x="392.00" y="320.00" font-size="14" fill="#49616c" text-anchor="middle" font-weight="400">70%</text>
+<line x1="478.00" x2="478.00" y1="111.00" y2="292.00" stroke="#d9e3e4" stroke-width="1"/>
+<text x="478.00" y="320.00" font-size="14" fill="#49616c" text-anchor="middle" font-weight="400">80%</text>
+<line x1="564.00" x2="564.00" y1="111.00" y2="292.00" stroke="#d9e3e4" stroke-width="1"/>
+<text x="564.00" y="320.00" font-size="14" fill="#49616c" text-anchor="middle" font-weight="400">90%</text>
+<line x1="650.00" x2="650.00" y1="111.00" y2="292.00" stroke="#d9e3e4" stroke-width="1"/>
+<text x="650.00" y="320.00" font-size="14" fill="#49616c" text-anchor="middle" font-weight="400">100%</text>
+<line x1="306.00" x2="306.00" y1="111.00" y2="292.00" stroke="#49616c" stroke-width="1.5" stroke-dasharray="4 5"/>
+<text x="306.00" y="102.00" font-size="14" fill="#49616c" text-anchor="middle" font-weight="400">60% target</text>
+<text x="697.00" y="102.00" font-size="14" fill="#49616c" text-anchor="middle" font-weight="400">Mean</text>
+<text x="818.00" y="102.00" font-size="14" fill="#49616c" text-anchor="middle" font-weight="400">95% CI</text>
+<line x1="220.00" x2="650.00" y1="139.00" y2="139.00" stroke="#d9e3e4" stroke-width="1"/>
+<line x1="368.88" x2="378.74" y1="139.00" y2="139.00" stroke="#007663" stroke-width="3"/>
+<line x1="368.88" x2="368.88" y1="132.00" y2="146.00" stroke="#007663" stroke-width="2"/>
+<line x1="378.74" x2="378.74" y1="132.00" y2="146.00" stroke="#007663" stroke-width="2"/>
+<circle cx="373.81" cy="139.00" r="3.5" fill="#007663"/>
+<text x="32.00" y="145.00" font-size="18" fill="#007663" text-anchor="start" font-weight="700">Risk-aware</text>
+<text x="697.00" y="145.00" font-size="17" fill="#122f38" text-anchor="middle" font-weight="700">67.885%</text>
+<text x="818.00" y="145.00" font-size="15" fill="#49616c" text-anchor="middle" font-weight="400">67.31% – 68.46%</text>
+<line x1="220.00" x2="650.00" y1="202.00" y2="202.00" stroke="#d9e3e4" stroke-width="1"/>
+<line x1="395.10" x2="404.72" y1="202.00" y2="202.00" stroke="#335ab3" stroke-width="3"/>
+<line x1="395.10" x2="395.10" y1="195.00" y2="209.00" stroke="#335ab3" stroke-width="2"/>
+<line x1="404.72" x2="404.72" y1="195.00" y2="209.00" stroke="#335ab3" stroke-width="2"/>
+<circle cx="399.91" cy="202.00" r="3.5" fill="#335ab3"/>
+<text x="32.00" y="208.00" font-size="18" fill="#335ab3" text-anchor="start" font-weight="700">Advance &amp; capture</text>
+<text x="697.00" y="208.00" font-size="17" fill="#122f38" text-anchor="middle" font-weight="700">70.920%</text>
+<text x="818.00" y="208.00" font-size="15" fill="#49616c" text-anchor="middle" font-weight="400">70.36% – 71.48%</text>
+<line x1="220.00" x2="650.00" y1="265.00" y2="265.00" stroke="#d9e3e4" stroke-width="1"/>
+<line x1="604.44" x2="609.56" y1="265.00" y2="265.00" stroke="#b14d17" stroke-width="3"/>
+<line x1="604.44" x2="604.44" y1="258.00" y2="272.00" stroke="#b14d17" stroke-width="2"/>
+<line x1="609.56" x2="609.56" y1="258.00" y2="272.00" stroke="#b14d17" stroke-width="2"/>
+<circle cx="607.00" cy="265.00" r="3.5" fill="#b14d17"/>
+<text x="32.00" y="271.00" font-size="18" fill="#b14d17" text-anchor="start" font-weight="700">Random</text>
+<text x="697.00" y="271.00" font-size="17" fill="#122f38" text-anchor="middle" font-weight="700">95.000%</text>
+<text x="818.00" y="271.00" font-size="15" fill="#49616c" text-anchor="middle" font-weight="400">94.70% – 95.30%</text>
+</g>
+</svg>

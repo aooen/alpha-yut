@@ -1,0 +1,19 @@
+--- a/native/rules.hpp
++++ b/native/rules.hpp
+@@ -190,11 +190,13 @@
+         if (held() == 0 || (held() == hand[0] && !on_board(sides[turn]))) pass();
+     }
+     void roll_index(int r) {
++        // A fresh backdo with no piece on the board forfeits the entire turn.
++        if (!r && !on_board(sides[turn])) {
++            pass();
++            return;
++        }
+         ++hand[r];
+         rolling = r >= 4;
+-        // Back-Do cannot deploy a piece. A banked forward move can make
+-        // it playable, so decide whether to pass using the whole hand.
+-        if (!r) settle();
+     }
+     int play(Move m) {
+         // Caller must choose an element of legal(). Public wrappers check this.

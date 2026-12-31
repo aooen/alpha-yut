@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 430" width="430" height="430" role="img" aria-labelledby="title desc">
+  <title id="title">Yutnori · 윷판</title>
+  <desc id="desc">Travel from 01 to EXIT around the perimeter. Starting at 05 or 10 takes the corresponding diagonal. A new move from CENTER follows D1 and D2 to EXIT.</desc>
+  <rect width="430" height="430" fill="#fff" rx="14"/>
+  <g stroke-width="3" fill="none">
+    <path stroke="#94a6ac" d="M390 390V40H40V390Z"/>
+    <path stroke="#007663" d="M390 40L40 390"/>
+    <path stroke="#335ab3" d="M40 40L390 390"/>
+  </g>
+  <path fill="#49616c" d="M215 34l-10 6 10 6z M34 215l6 10 6-10z M215 384l10 6-10 6z M384 215l6-10 6 10z"/>
+  <g stroke-width="2" font-weight="700" font-family="Helvetica,Arial,sans-serif" text-anchor="middle">
+    <g transform="translate(390 390)"><circle r="24" stroke="#335ab3" fill="#335ab3"/><text y="5" fill="#fff" font-size="15">EXIT</text></g>
+    <g transform="translate(390 320)"><circle r="19" stroke="#49616c" fill="#fff"/><text y="5" fill="#49616c" font-size="15">01</text></g>
+    <g transform="translate(390 250)"><circle r="19" stroke="#49616c" fill="#fff"/><text y="5" fill="#49616c" font-size="15">02</text></g>
+    <g transform="translate(390 180)"><circle r="19" stroke="#49616c" fill="#fff"/><text y="5" fill="#49616c" font-size="15">03</text></g>
+    <g transform="translate(390 110)"><circle r="19" stroke="#49616c" fill="#fff"/><text y="5" fill="#49616c" font-size="15">04</text></g>
+    <g transform="translate(390 40)"><circle r="24" stroke="#007663" fill="#007663"/><text y="5" fill="#fff" font-size="15">05</text></g>
+    <g transform="translate(320 40)"><circle r="19" stroke="#49616c" fill="#fff"/><text y="5" fill="#49616c" font-size="15">06</text></g>
+    <g transform="translate(250 40)"><circle r="19" stroke="#49616c" fill="#fff"/><text y="5" fill="#49616c" font-size="15">07</text></g>
+    <g transform="translate(180 40)"><circle r="19" stroke="#49616c" fill="#fff"/><text y="5" fill="#49616c" font-size="15">08</text></g>
+    <g transform="translate(110 40)"><circle r="19" stroke="#49616c" fill="#fff"/><text y="5" fill="#49616c" font-size="15">09</text></g>
+    <g transform="translate(40 40)"><circle r="24" stroke="#335ab3" fill="#335ab3"/><text y="5" fill="#fff" font-size="15">10</text></g>
+    <g transform="translate(40 110)"><circle r="19" stroke="#49616c" fill="#fff"/><text y="5" fill="#49616c" font-size="15">11</text></g>
+    <g transform="translate(40 180)"><circle r="19" stroke="#49616c" fill="#fff"/><text y="5" fill="#49616c" font-size="15">12</text></g>
+    <g transform="translate(40 250)"><circle r="19" stroke="#49616c" fill="#fff"/><text y="5" fill="#49616c" font-size="15">13</text></g>
+    <g transform="translate(40 320)"><circle r="19" stroke="#49616c" fill="#fff"/><text y="5" fill="#49616c" font-size="15">14</text></g>
+    <g transform="translate(40 390)"><circle r="24" stroke="#007663" fill="#007663"/><text y="5" fill="#fff" font-size="15">15</text></g>
+    <g transform="translate(110 390)"><circle r="19" stroke="#49616c" fill="#fff"/><text y="5" fill="#49616c" font-size="15">16</text></g>
+    <g transform="translate(180 390)"><circle r="19" stroke="#49616c" fill="#fff"/><text y="5" fill="#49616c" font-size="15">17</text></g>
+    <g transform="translate(250 390)"><circle r="19" stroke="#49616c" fill="#fff"/><text y="5" fill="#49616c" font-size="15">18</text></g>
+    <g transform="translate(320 390)"><circle r="19" stroke="#49616c" fill="#fff"/><text y="5" fill="#49616c" font-size="15">19</text></g>
+    <g transform="translate(332 98)"><circle r="19" stroke="#007663" fill="#fff"/><text y="5" fill="#007663" font-size="15">A1</text></g>
+    <g transform="translate(273 157)"><circle r="19" stroke="#007663" fill="#fff"/><text y="5" fill="#007663" font-size="15">A2</text></g>
+    <g transform="translate(157 273)"><circle r="19" stroke="#007663" fill="#fff"/><text y="5" fill="#007663" font-size="15">B1</text></g>
+    <g transform="translate(98 332)"><circle r="19" stroke="#007663" fill="#fff"/><text y="5" fill="#007663" font-size="15">B2</text></g>
+    <g transform="translate(98 98)"><circle r="19" stroke="#335ab3" fill="#fff"/><text y="5" fill="#335ab3" font-size="15">C1</text></g>
+    <g transform="translate(157 157)"><circle r="19" stroke="#335ab3" fill="#fff"/><text y="5" fill="#335ab3" font-size="15">C2</text></g>
+    <g transform="translate(273 273)"><circle r="19" stroke="#335ab3" fill="#fff"/><text y="5" fill="#335ab3" font-size="15">D1</text></g>
+    <g transform="translate(332 332)"><circle r="19" stroke="#335ab3" fill="#fff"/><text y="5" fill="#335ab3" font-size="15">D2</text></g>
+    <g transform="translate(215 215)"><circle r="33" stroke="#112f39" fill="#112f39"/><text y="5" fill="#fff" font-size="13">CENTER</text></g>
+  </g>
+</svg>
