@@ -110,4 +110,8 @@ Against the risk-aware bot, the lower confidence bound exceeds the 60% target. T
 
 The bonus limit counts extra throws along the entire search path. The default search gained 1.330 percentage points over value-only play. The two depth-2 settings were too close to rank reliably. The [full report](./docs/benchmark-report.md) includes paired differences, calibration and position examples. The [training guide](./docs/training-guide.md) covers tests, checkpoint resumption and weight export.
 
-> Disclaimer: `alpha-yut` is an unofficial, independent open-source project named in reference to the AlphaZero reinforcement learning paradigm and is not affiliated with, endorsed by, or connected to Google DeepMind.
+# License and Disclaimer
+
+The code and documentation in this repository are licensed under the [MIT License](./LICENSE).
+
+Alpha Yut is an unofficial, non-commercial open-source project inspired by AlphaZero’s approach to reinforcement learning through self-play. It applies these ideas to Yutnori, a traditional Korean board game. It is independent of Google DeepMind and the official AlphaGo and AlphaZero projects. Google DeepMind has neither endorsed nor sponsored it. We respect trademark rights in the United States and other jurisdictions. The repository name `alpha-yut` is used only as a codename, and we are happy to rename the project at the request of a rights holder.
