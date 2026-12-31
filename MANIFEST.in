@@ -1,0 +1,9 @@
+include native/*.hpp
+include .clang-format
+recursive-include scripts *.py
+recursive-include tests *.py
+recursive-include artifacts *.pt
+recursive-include benchmarks *.json *.jsonl *.npy *.csv *.md
+prune .venv
+prune .uv-cache
+prune runs
