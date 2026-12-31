@@ -141,8 +141,33 @@ def test_multiple_bonus_throws_are_bankable_and_can_be_reordered():
     assert len(s.legal()) == 2 and s.play(Move(0, 4)).rolls.count(4) == 1
 
 
-def test_backdo_pass_capture_and_unusable_remainder():
-    for s in (State.make(), State.make([30, 30, 30]), State.make().throw(4)):
+@pytest.mark.parametrize("bonus", [4, 5])
+@pytest.mark.parametrize("turn", [0, 1])
+def test_bank_forward_then_backdo_with_no_active_pieces(bonus, turn):
+    state = State.make([30] * 3, [30] * 3, turn=turn).throw(bonus).throw(-1)
+    assert state.turn == turn and not state.needs_throw
+    assert state.rolls == (-1, bonus) and state.legal() == (Move(0, bonus),)
+    with pytest.raises(ValueError):
+        state.play(Move(0, -1))
+    deployed = state.play(Move(0, bonus))
+    assert deployed.turn == turn and deployed.legal() == (Move(bonus, -1),)
+    end = deployed.play(Move(bonus, -1))
+    assert end.count(turn, bonus - 1) == 1 and end.turn == 1 - turn
+    assert end.needs_throw and not end.rolls
+
+
+def test_bank_two_bonuses_capture_and_backdo():
+    state = State.make([], [5, 5]).throw(4).throw(5).throw(-1)
+    assert set(state.legal()) == {Move(0, 4), Move(0, 5)}
+    deployed = state.play(Move(0, 5))
+    assert deployed.count(1, 0) == 4 and deployed.needs_throw
+    assert deployed.rolls == (-1, 4) and deployed.turn == 0
+    back = deployed.throw(-1).play(Move(5, -1)).play(Move(4, -1))
+    assert back.count(0, 3) == 1 and back.rolls == (4,)
+
+
+def test_backdo_only_pass_capture_and_unusable_remainder():
+    for s in (State.make(), State.make([30, 30, 30]), State.make(rolls=[-1], needs_throw=True)):
         t = s.throw(-1)
         assert t.turn == 1 and t.needs_throw and not t.rolls
     t = State.make([1], ["출@D2"] * 2).throw(-1)

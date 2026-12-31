@@ -1,9 +1,11 @@
-include native/*.hpp
-include .clang-format
+include Makefile ko.md .clang-format
+include native/*.hpp native/*.cpp
 recursive-include scripts *.py
 recursive-include tests *.py
-recursive-include artifacts *.pt
+recursive-include artifacts *.pt *.bin
+recursive-include docs *.md *.svg *.patch
 recursive-include benchmarks *.json *.jsonl *.npy *.csv *.md
 prune .venv
 prune .uv-cache
 prune runs
+prune build

@@ -64,7 +64,11 @@ def test_conservation_and_legal_choices_in_full_games():
                 roll = bucket(rng.randrange(625))
                 seen_rolls[roll] += 1
                 new = state.throw(roll)
-                if roll == -1 and not any(p.square not in (0, 30) for p in me):
+                if (
+                    roll == -1
+                    and not any(r > 0 for r in state.rolls)
+                    and not any(p.square not in (0, 30) for p in me)
+                ):
                     assert new.turn == 1 - who and not new.rolls
                 else:
                     assert new.turn == who

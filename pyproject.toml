@@ -3,10 +3,10 @@ requires = ["setuptools>=70", "pybind11>=2.13"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "yut-ai"
-version = "1.0.0"
+name = "alpha-yut"
+version = "1.1.0"
 readme = "README.md"
-description = "Four-stick Yut Nori with self-play and expectimax"
+description = "Yutnori with self-play and expectimax"
 requires-python = ">=3.10"
 dependencies = ["numpy>=1.26"]
 

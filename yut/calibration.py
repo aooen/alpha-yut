@@ -50,7 +50,7 @@ def main(argv=None):
     )
     p.add_argument("--model", type=Path, default=DEFAULT_MODEL)
     p.add_argument("--games", type=int, default=100000)
-    p.add_argument("--seed", type=int, default=772022)
+    p.add_argument("--seed", type=int, default=991024)
     p.add_argument("--threads", type=int, default=DEFAULT_THREADS)
     p.add_argument("--depth", type=int, choices=range(3), default=2)
     p.add_argument("--bonus", type=int, choices=range(4), default=2)

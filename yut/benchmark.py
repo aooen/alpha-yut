@@ -65,8 +65,8 @@ def main(argv=None):
         prog="yut benchmark", description="자리 교환 방식으로 세 봇과 대전합니다."
     )
     p.add_argument("--model", type=Path, default=DEFAULT_MODEL)
-    p.add_argument("--games", type=int, default=10000, help="상대마다 치를 판수")
-    p.add_argument("--seed", type=int, default=5108933)
+    p.add_argument("--games", type=int, default=20000, help="상대마다 치를 판수")
+    p.add_argument("--seed", type=int, default=6209173)
     p.add_argument("--depth", type=int, default=2, choices=(0, 1, 2))
     p.add_argument("--bonus", type=int, default=2, choices=range(4))
     p.add_argument("--threads", type=int, default=DEFAULT_THREADS)

@@ -145,7 +145,17 @@ def checkpoint(torch, path, **state):
     tmp.replace(path)
 
 
-def train(cfg, out, resume, requested, threads, stop_after=None, extend=0):
+def train(
+    cfg,
+    out,
+    resume,
+    requested,
+    threads,
+    stop_after=None,
+    extend=0,
+    eval_interval=None,
+    reset_best=False,
+):
     check_training_runtime()
     try:
         import torch
@@ -167,6 +177,8 @@ def train(cfg, out, resume, requested, threads, stop_after=None, extend=0):
         cfg = Config(**saved["config"])
         if extend:
             cfg = replace(cfg, iterations=cfg.iterations + extend)
+    if eval_interval is not None:
+        cfg = replace(cfg, eval_every=eval_interval)
     cfg.validate()
     out.mkdir(parents=True, exist_ok=True)
     if not resume and any(
@@ -189,6 +201,8 @@ def train(cfg, out, resume, requested, threads, stop_after=None, extend=0):
         target = [t.numpy().copy() for t in saved["target"]]
         start, best = saved["step"], saved["best"]
         games, positions = saved["games"], saved["positions"]
+    if reset_best:
+        best = -1.0
     last = min(cfg.iterations if stop_after is None else stop_after, cfg.iterations)
     if last <= start:
         raise ValueError(f"이미 {start}회차까지 완료된 체크포인트입니다.")
@@ -202,6 +216,7 @@ def train(cfg, out, resume, requested, threads, stop_after=None, extend=0):
             "threads": threads,
             "start": start,
             "end": last,
+            "reset_best": reset_best,
         },
     )
     for step in range(start + 1, last + 1):
@@ -302,10 +317,16 @@ def main(argv=None):
     p.add_argument("--threads", default=DEFAULT_THREADS, type=int)
     p.add_argument("--extend", type=int, default=0, help="재개 시 전체 학습 일정을 N회 연장합니다.")
     p.add_argument("--stop-after", type=int, help="지정 회차에서 저장하고 일시 정지합니다.")
+    p.add_argument("--reset-best", action="store_true", help="이전 검증 최고 기록을 초기화합니다.")
     for name, value in asdict(Config()).items():
+        if name == "eval_every":
+            p.add_argument(
+                "--eval-every", type=int, dest="eval_interval", help="재개 시에도 적용할 평가 주기"
+            )
+            continue
         p.add_argument("--" + name.replace("_", "-"), type=type(value), default=value)
     args = vars(p.parse_args(argv))
-    cfg = Config(**{k: args.pop(k) for k in asdict(Config())})
+    cfg = Config(**{k: args.pop(k) for k in asdict(Config()) if k != "eval_every"})
     if not 1 <= args["threads"] <= 128:
         p.error("threads must be 1..128")
     out = args.pop("out") or (args["resume"].parent if args["resume"] else Path("runs/main"))
